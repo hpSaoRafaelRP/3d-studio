@@ -1,0 +1,56 @@
+name: Stage 08 - neural texture integration test
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/stage08-texture.yml', 'engine/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: stage08-texture
+  cancel-in-progress: false
+jobs:
+  test:
+    if: github.repository == 'hpSaoRafaelRP/3d-studio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      PYTHONUNBUFFERED: '1'
+      PIP_NO_CACHE_DIR: '1'
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Set up pinned CPU engine and verify weights
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libegl1 libgl1-mesa-dri
+          bash engine/install_cpu.sh
+      - name: Test new public upstream fixture with neural texture
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/stage08"
+          mkdir -p "$OUT"
+          python engine/infer_texture.py --upstream "$RUNNER_TEMP/TripoSR" --weights "$RUNNER_TEMP/weights" --input "$RUNNER_TEMP/TripoSR/examples/teapot.png" --out "$OUT" --resolution 256 --texture-size 1024 2>&1 | tee "$OUT/inference.log"
+          python -m pip freeze > "$OUT/environment.txt"
+          du -sh "$OUT"
+      - name: Preserve public test outputs
+        run: |
+          set -euo pipefail
+          OUT="$RUNNER_TEMP/stage08"
+          DEST="results/stage08/${GITHUB_RUN_ID}"
+          mkdir -p "$DEST"
+          for f in mesh.obj mesh.mtl mesh.glb texture.png validation.json inference.log environment.txt; do
+            test "$(stat -c%s "$OUT/$f")" -lt 20000000
+            cp "$OUT/$f" "$DEST/"
+          done
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$DEST"
+          git commit -m "Record public neural texture integration test ${GITHUB_RUN_ID}"
+          git pull --rebase origin main
+          git push origin HEAD:main

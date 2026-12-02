@@ -1,0 +1,12 @@
+# Stage 08 — preservation and texture integration (2026-12-02)
+
+Baseline branch: baseline/stage07-validated, commit b71843e8a3702c4fa2a40e9fdb96dfb4b57bd97d.
+Run 46958750914, job 143740408821, official TripoSR revision 107cefdc244c39106fa830359024f6a2f1c78871. Official weights (SHA-256 recorded in engine/install_cpu.sh). Torch 2.6.0+cpu; scikit-image CPU marching cubes replacement. Inference 22.88 s, surface extraction 4.72 s. Output 10,210 vertices, 20,420 triangles, watertight, 409,420 bytes, SHA-256 80b1b36ab468e1be1f5554d365c1f6ccae76604465c049889bf6b7958101d394.
+GLB inspected directly: POSITION + COLOR_0, no UV/material texture. Six-view preview derived from actual GLB by CPU software rasterization (orthographic, flat geometric lighting, interpolated vertex colors), not generated imagery. Shape broadly recognizable; rear legs curved, surface irregularities and soft detail visible. Not artistic acceptance.
+New implementation: official neural decoder texture baking, xatlas, EGL Mesa CPU rasterization, OBJ/MTL/PNG and GLB with embedded base color, structural round-trip tests and checksums. 256 extraction grid and 1024 texture tested via separate workflow; at commit time not yet validated. Fixture teapot.png from official upstream, new to this project, not proven unseen in training.
+Privacy: public repository, only upstream public development fixtures; no private reference, user image, or private model published. TAT-0001 remains private and pending a permitted private execution route. No arbitrary input URL accepted by CI. The GitHub connector can read workflow status and repository files; no workflow_dispatch action or private attachment upload transport is exposed. Do not use public CI as a general production inference service: GitHub terms limit hosted runner activity to associated software development/testing/deployment/publication. Production needs a separately verified free and privacy-preserving runtime. Plan A ChatGPT integration; Plan B independent platform only if needed. No paid compute, fal.ai, Work, or user computer.
+Sources:
+- https://github.com/VAST-AI-Research/TripoSR
+- https://github.com/VAST-AI-Research/TripoSR/blob/107cefdc244c39106fa830359024f6a2f1c78871/tsr/bake_texture.py
+- https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features
+- https://docs.github.com/en/actions/concepts/billing-and-usage
