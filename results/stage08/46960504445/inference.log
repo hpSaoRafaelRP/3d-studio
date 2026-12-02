@@ -1,0 +1,40 @@
+/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+Downloading config.json:   0%|          | 0.00/454 [00:00<?, ?B/s]Downloading config.json: 100%|██████████| 454/454 [00:00<00:00, 2.57MB/s]
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx' to file '/home/runner/.u2net/u2net.onnx'.
+  0%|                                               | 0.00/176M [00:00<?, ?B/s]  1%|▎                                     | 1.71M/176M [00:00<00:10, 17.1MB/s]  3%|█▏                                    | 5.64M/176M [00:00<00:05, 30.2MB/s]  6%|██▎                                   | 10.4M/176M [00:00<00:04, 38.3MB/s] 10%|███▊                                  | 17.6M/176M [00:00<00:03, 51.6MB/s] 15%|█████▌                                | 25.8M/176M [00:00<00:02, 62.6MB/s] 18%|██████▉                               | 32.1M/176M [00:00<00:02, 58.8MB/s] 23%|████████▋                             | 40.1M/176M [00:00<00:02, 65.4MB/s] 28%|██████████▌                           | 48.9M/176M [00:00<00:01, 72.5MB/s] 33%|████████████▍                         | 57.6M/176M [00:00<00:01, 76.8MB/s] 37%|██████████████                        | 65.3M/176M [00:01<00:01, 72.4MB/s] 42%|███████████████▊                      | 73.4M/176M [00:01<00:01, 72.8MB/s] 46%|█████████████████▋                    | 81.8M/176M [00:01<00:01, 76.0MB/s] 52%|███████████████████▌                  | 90.6M/176M [00:01<00:01, 79.6MB/s] 56%|█████████████████████▍                | 99.0M/176M [00:01<00:00, 80.9MB/s] 61%|███████████████████████▊               | 107M/176M [00:01<00:00, 81.8MB/s] 66%|█████████████████████████▋             | 116M/176M [00:01<00:00, 81.7MB/s] 71%|███████████████████████████▌           | 124M/176M [00:01<00:00, 83.7MB/s] 75%|█████████████████████████████▍         | 133M/176M [00:01<00:00, 81.5MB/s] 81%|███████████████████████████████▍       | 142M/176M [00:01<00:00, 83.5MB/s] 86%|█████████████████████████████████▎     | 151M/176M [00:02<00:00, 84.9MB/s] 91%|███████████████████████████████████▎   | 159M/176M [00:02<00:00, 85.9MB/s] 96%|█████████████████████████████████████▎ | 168M/176M [00:02<00:00, 86.5MB/s]  0%|                                               | 0.00/176M [00:00<?, ?B/s]100%|████████████████████████████████████████| 176M/176M [00:00<00:00, 788GB/s]
+{
+  "engine": "official TripoSR CPU",
+  "resolution": 256,
+  "texture_size": 1024,
+  "texture_coverage": 0.562225341796875,
+  "vertices": 40356,
+  "uv_vertices": 62710,
+  "triangles": 80712,
+  "watertight": true,
+  "winding_consistent": true,
+  "components": 1,
+  "seconds": 83.40301971599999,
+  "input_sha256": "66b0b8f7dd759e97d20665999885e0548f96c95dadee6bf9762ccd877c596b8c",
+  "material": "diffuse atlas; roughness/metallic constants, not inferred PBR",
+  "files": {
+    "mesh.obj": {
+      "bytes": 10620374,
+      "sha256": "421b24df50f1a359edf94913daaf4036784bf1a340c66a9630b3d69715482fa5"
+    },
+    "mesh.mtl": {
+      "bytes": 63,
+      "sha256": "6308beaeb85d8079748609a51540a0acd541778daf46aa04cb1813c9acd51c05"
+    },
+    "mesh.glb": {
+      "bytes": 3758884,
+      "sha256": "7bcdc2b97ffc45dba3e17845ffa20aee57a9fd9f604ebb067a567d3cd255ce6b"
+    },
+    "texture.png": {
+      "bytes": 782029,
+      "sha256": "453b57e75a88f310890ae0935c01285b06c91fb7e2ac06051c369a4d4686ef35"
+    }
+  }
+}

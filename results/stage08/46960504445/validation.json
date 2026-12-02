@@ -1,0 +1,33 @@
+{
+  "engine": "official TripoSR CPU",
+  "resolution": 256,
+  "texture_size": 1024,
+  "texture_coverage": 0.562225341796875,
+  "vertices": 40356,
+  "uv_vertices": 62710,
+  "triangles": 80712,
+  "watertight": true,
+  "winding_consistent": true,
+  "components": 1,
+  "seconds": 83.40301971599999,
+  "input_sha256": "66b0b8f7dd759e97d20665999885e0548f96c95dadee6bf9762ccd877c596b8c",
+  "material": "diffuse atlas; roughness/metallic constants, not inferred PBR",
+  "files": {
+    "mesh.obj": {
+      "bytes": 10620374,
+      "sha256": "421b24df50f1a359edf94913daaf4036784bf1a340c66a9630b3d69715482fa5"
+    },
+    "mesh.mtl": {
+      "bytes": 63,
+      "sha256": "6308beaeb85d8079748609a51540a0acd541778daf46aa04cb1813c9acd51c05"
+    },
+    "mesh.glb": {
+      "bytes": 3758884,
+      "sha256": "7bcdc2b97ffc45dba3e17845ffa20aee57a9fd9f604ebb067a567d3cd255ce6b"
+    },
+    "texture.png": {
+      "bytes": 782029,
+      "sha256": "453b57e75a88f310890ae0935c01285b06c91fb7e2ac06051c369a4d4686ef35"
+    }
+  }
+}
