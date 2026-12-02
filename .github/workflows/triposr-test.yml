@@ -1,0 +1,61 @@
+name: TripoSR CPU integration test
+on:
+  push:
+    paths:
+      - '.github/workflows/triposr-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inference:
+    if: github.repository == 'hpSaoRafaelRP/3d-studio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      PYTHONUNBUFFERED: '1'
+      PIP_NO_CACHE_DIR: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install CPU dependencies
+        run: |
+          set -euxo pipefail
+          git clone --depth 1 https://github.com/VAST-AI-Research/TripoSR.git "$RUNNER_TEMP/TripoSR"
+          cd "$RUNNER_TEMP/TripoSR"
+          git rev-parse HEAD
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy<2' 'huggingface-hub<1' 'rembg[cpu]==2.0.61' ninja cmake pybind11
+          grep -vE '^(git\+|gradio|rembg|huggingface-hub)' requirements.txt > /tmp/requirements-cpu.txt
+          python -m pip install -r /tmp/requirements-cpu.txt 'numpy<2' 'huggingface-hub<1'
+          MAX_JOBS=2 python -m pip install --no-build-isolation git+https://github.com/tatsy/torchmcubes.git
+          python -m pip freeze
+      - name: Neural inference and mesh validation
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP/TripoSR"
+          python run.py examples/chair.png --device cpu --mc-resolution 128 --chunk-size 8192 --model-save-format glb --output-dir "$GITHUB_WORKSPACE/results/stage07" 2>&1 | tee "$GITHUB_WORKSPACE/inference.log"
+          cd "$GITHUB_WORKSPACE"
+          python - <<'PY'
+          import trimesh, json, pathlib, hashlib
+          p = pathlib.Path('results/stage07/0/mesh.glb')
+          m = trimesh.load(p, force='mesh')
+          assert len(m.vertices) > 0 and len(m.faces) > 0
+          assert p.stat().st_size < 20_000_000
+          report = dict(vertices=len(m.vertices), faces=len(m.faces), watertight=bool(m.is_watertight), bounds=m.bounds.tolist(), bytes=p.stat().st_size, sha256=hashlib.sha256(p.read_bytes()).hexdigest(), reference='TripoSR/examples/chair.png', engine='official TripoSR pretrained CPU', resolution=128)
+          pathlib.Path('results/stage07/validation.json').write_text(json.dumps(report, indent=2))
+          print(json.dumps(report, indent=2))
+          PY
+      - name: Preserve small public test results in repository
+        run: |
+          set -euxo pipefail
+          cp inference.log results/stage07/inference.log
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add results/stage07
+          git commit -m 'Record official TripoSR integration test results'
+          git push
