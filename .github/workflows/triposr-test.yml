@@ -28,17 +28,36 @@ jobs:
           cd "$RUNNER_TEMP/TripoSR"
           git rev-parse HEAD
           python -m pip install --upgrade pip setuptools wheel
-          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
           python -m pip install 'numpy<2' 'huggingface-hub<1' 'rembg[cpu]==2.0.61' ninja cmake pybind11
           grep -vE '^(git\+|gradio|rembg|huggingface-hub)' requirements.txt > /tmp/requirements-cpu.txt
           python -m pip install -r /tmp/requirements-cpu.txt 'numpy<2' 'huggingface-hub<1'
-          MAX_JOBS=2 python -m pip install --no-build-isolation git+https://github.com/tatsy/torchmcubes.git
+          # Use the existing scikit-image CPU marching cubes on the neural density grid.
+          # skimage returns coordinates in array-axis order (x,y,z here).
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("tsr/models/isosurface.py")
+          s = p.read_text()
+          assert "from torchmcubes import marching_cubes" in s
+          s = s.replace("from torchmcubes import marching_cubes", """from skimage.measure import marching_cubes as skimage_marching_cubes
+          
+          def marching_cubes(level, threshold):
+              v, f, _, _ = skimage_marching_cubes(level.detach().cpu().numpy(), level=threshold, allow_degenerate=False)
+              return torch.from_numpy(v[:, ::-1].copy()), torch.from_numpy(f.copy()).long()
+          """)
+          p.write_text(s)
+          PY
+          python -c 'from tsr.models.isosurface import MarchingCubeHelper; print("CPU surface extractor import OK")'
           python -m pip freeze
       - name: Neural inference and mesh validation
         run: |
           set -euxo pipefail
           cd "$RUNNER_TEMP/TripoSR"
-          python run.py examples/chair.png --device cpu --mc-resolution 128 --chunk-size 8192 --model-save-format glb --output-dir "$GITHUB_WORKSPACE/results/stage07" 2>&1 | tee "$GITHUB_WORKSPACE/inference.log"
+          mkdir -p "$RUNNER_TEMP/weights"
+          curl --fail --location --retry 2 https://huggingface.co/stabilityai/TripoSR/resolve/main/config.yaml -o "$RUNNER_TEMP/weights/config.yaml"
+          curl --fail --location --retry 2 https://huggingface.co/stabilityai/TripoSR/resolve/main/model.ckpt -o "$RUNNER_TEMP/weights/model.ckpt"
+          sha256sum "$RUNNER_TEMP/weights/"*
+          python run.py examples/chair.png --pretrained-model-name-or-path "$RUNNER_TEMP/weights" --device cpu --mc-resolution 128 --chunk-size 8192 --model-save-format glb --output-dir "$GITHUB_WORKSPACE/results/stage07" 2>&1 | tee "$GITHUB_WORKSPACE/inference.log"
           cd "$GITHUB_WORKSPACE"
           python - <<'PY'
           import trimesh, json, pathlib, hashlib
