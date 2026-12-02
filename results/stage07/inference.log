@@ -1,0 +1,18 @@
+2026-12-02 20:04:23,482 - INFO - Initializing model ...
+/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/utils/generic.py:441: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+/opt/hostedtoolcache/Python/3.10.22/x64/lib/python3.10/site-packages/transformers/utils/generic.py:309: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  _torch_pytree._register_pytree_node(
+Downloading config.json:   0%|          | 0.00/454 [00:00<?, ?B/s]Downloading config.json: 100%|██████████| 454/454 [00:00<00:00, 2.02MB/s]
+2026-12-02 20:04:28,862 - INFO - Initializing model finished in 5379.78ms.
+2026-12-02 20:04:28,862 - INFO - Processing images ...
+Downloading data from 'https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2net.onnx' to file '/home/runner/.u2net/u2net.onnx'.
+  0%|                                               | 0.00/176M [00:00<?, ?B/s]  2%|▊                                     | 3.73M/176M [00:00<00:04, 37.2MB/s]  7%|██▍                                   | 11.6M/176M [00:00<00:02, 61.4MB/s] 11%|████▎                                 | 19.7M/176M [00:00<00:02, 70.5MB/s] 16%|██████                                | 27.8M/176M [00:00<00:01, 74.7MB/s] 20%|███████▊                              | 35.9M/176M [00:00<00:01, 77.1MB/s] 25%|█████████▌                            | 44.1M/176M [00:00<00:01, 78.6MB/s] 30%|███████████▏                          | 52.0M/176M [00:00<00:01, 78.9MB/s] 34%|████████████▉                         | 60.1M/176M [00:00<00:01, 79.6MB/s] 39%|██████████████▋                       | 68.3M/176M [00:00<00:01, 80.1MB/s] 43%|████████████████▍                     | 76.4M/176M [00:01<00:01, 80.4MB/s] 48%|██████████████████▎                   | 84.5M/176M [00:01<00:01, 80.7MB/s] 53%|████████████████████                  | 92.7M/176M [00:01<00:01, 81.0MB/s] 57%|██████████████████████▎                | 101M/176M [00:01<00:00, 80.9MB/s] 62%|████████████████████████▏              | 109M/176M [00:01<00:00, 81.0MB/s] 66%|█████████████████████████▉             | 117M/176M [00:01<00:00, 81.0MB/s] 71%|███████████████████████████▋           | 125M/176M [00:01<00:00, 80.8MB/s] 76%|█████████████████████████████▌         | 133M/176M [00:01<00:00, 80.1MB/s] 80%|███████████████████████████████▎       | 141M/176M [00:01<00:00, 80.4MB/s] 85%|█████████████████████████████████      | 149M/176M [00:01<00:00, 80.5MB/s] 89%|██████████████████████████████████▉    | 158M/176M [00:02<00:00, 80.8MB/s] 94%|████████████████████████████████████▋  | 166M/176M [00:02<00:00, 81.0MB/s] 99%|██████████████████████████████████████▌| 174M/176M [00:02<00:00, 81.4MB/s]  0%|                                               | 0.00/176M [00:00<?, ?B/s]100%|████████████████████████████████████████| 176M/176M [00:00<00:00, 853GB/s]
+2026-12-02 20:04:32,081 - INFO - Processing images finished in 3218.94ms.
+2026-12-02 20:04:32,081 - INFO - Running image 1/1 ...
+2026-12-02 20:04:32,081 - INFO - Running model ...
+2026-12-02 20:04:54,962 - INFO - Running model finished in 22880.70ms.
+2026-12-02 20:04:54,962 - INFO - Extracting mesh ...
+2026-12-02 20:04:59,683 - INFO - Extracting mesh finished in 4720.89ms.
+2026-12-02 20:04:59,683 - INFO - Exporting mesh ...
+2026-12-02 20:04:59,687 - INFO - Exporting mesh finished in 3.16ms.

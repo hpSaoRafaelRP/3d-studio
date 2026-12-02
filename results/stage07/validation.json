@@ -1,0 +1,22 @@
+{
+  "vertices": 10210,
+  "faces": 20420,
+  "watertight": true,
+  "bounds": [
+    [
+      -0.31742018461227417,
+      -0.2802300453186035,
+      -0.4996577203273773
+    ],
+    [
+      0.29294073581695557,
+      0.2924938201904297,
+      0.5694640874862671
+    ]
+  ],
+  "bytes": 409420,
+  "sha256": "80b1b36ab468e1be1f5554d365c1f6ccae76604465c049889bf6b7958101d394",
+  "reference": "TripoSR/examples/chair.png",
+  "engine": "official TripoSR pretrained CPU",
+  "resolution": 128
+}
